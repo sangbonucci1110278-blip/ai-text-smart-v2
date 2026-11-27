@@ -1,45 +1,57 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Text Smart</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fd;color:#172033;font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#142b59,#2563eb);color:white;padding:28px 20px}
-main,.wrap{max-width:1050px;margin:auto}.wrap{padding:0 18px}main{padding:24px 18px}
-h1{margin:20px 0 8px}header p{color:#dbeafe;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{background:white;border:1px solid #dce5f2;border-radius:16px;padding:18px;margin-bottom:16px}
-textarea{width:100%;min-height:240px;border:1px solid #dce5f2;border-radius:10px;padding:12px;font:inherit;line-height:1.5}
-button{border:0;border-radius:9px;background:#2563eb;color:white;padding:11px 14px;font-weight:bold;cursor:pointer;margin:6px 5px 0 0}
-button.alt{background:#eaf1ff;color:#1d4ed8}.output{white-space:pre-wrap;line-height:1.6;background:#f9fbff;border:1px dashed #c7d5e8;border-radius:10px;padding:14px;min-height:240px}
-input{padding:11px;border:1px solid #dce5f2;border-radius:9px;min-width:60%;font:inherit}
-small{color:#64748b;line-height:1.5}.row{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="wrap"><b>✦ AI TEXT SMART</b><h1>Trợ lý xử lý văn bản thông minh</h1>
-<p>Ứng dụng trí tuệ nhân tạo để tóm tắt, phân tích và hỏi đáp trên văn bản tiếng Việt.</p></div></header>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#315fe8"><title>AI TEXT SMART – Trợ lý xử lý văn bản</title>
+  <style>
+    :root{--blue:#315fe8;--ink:#18243b;--muted:#71809a;--line:#dce5f3;--bg:#f3f6fc;--white:#fff;--green:#16845b;--red:#c23b45}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:15px}
+    header{background:linear-gradient(110deg,#22376d,#4569e8);color:#fff;padding:18px 22px}
+    .head,.container{max-width:1180px;margin:auto}.eyebrow{display:inline-flex;border:1px solid #ffffff66;border-radius:30px;padding:8px 13px;font-size:12px;letter-spacing:.25px}
+    .brand{font-weight:800;letter-spacing:.7px;font-size:13px;margin-top:14px}.hero{font-size:27px;margin:7px 0 5px}.sub{margin:0;color:#e2eaff;line-height:1.5}
+    main{max-width:1180px;margin:28px auto;padding:0 18px 40px}.section-title{font-size:21px;margin:0 0 5px}.section-sub{color:var(--muted);margin:0 0 16px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 5px 22px #1f3c6810;min-width:0}
+    h3{font-size:17px;margin:0 0 13px}.area{width:100%;min-height:285px;resize:vertical;border:1px solid var(--line);border-radius:13px;padding:15px;font:inherit;line-height:1.65;color:#202b40;outline:none;background:#fff}
+    .area:focus,input:focus{border-color:#8ca8ff;box-shadow:0 0 0 3px #315fe817}.result{min-height:285px;max-height:560px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border:1px dashed #cbd8eb;border-radius:13px;padding:15px;line-height:1.7;color:#26354e;background:#fbfcff}
+    .placeholder{color:#9aa8bd}.meta{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0;color:var(--muted);font-size:12px}.pill{background:#f1f5fb;padding:7px 10px;border-radius:20px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.btn{border:1px solid #dce5f3;border-radius:11px;background:#fff;color:#30415e;padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer;transition:.15s}.btn:hover{border-color:#9bb1ef;transform:translateY(-1px)}.btn.active,.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.soft{background:#eef3ff;color:#3155bd;border-color:#e0e8ff}.btn:disabled{opacity:.55;cursor:wait;transform:none}
+    .action-row{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0 18px}.status{min-height:22px;margin:10px 0 0;font-size:13px;color:var(--muted)}.status.good{color:var(--green)}.status.bad{color:var(--red)}
+    .question-row{display:flex;gap:9px}.question-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;outline:none}.answer{min-height:78px;margin-top:12px}
+    .foot{color:#78869c;font-size:12px;line-height:1.6;margin:16px 2px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.health{font-size:12px;color:#e9f2ff}.dot{display:inline-block;width:7px;height:7px;background:#a8f0ca;border-radius:50%;margin-right:6px}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}main{margin-top:21px}.hero{font-size:23px}.area,.result{min-height:220px}.panel{padding:16px}.question-row{flex-direction:column}.question-row .btn{width:100%}}
+  </style>
+</head>
+<body>
+<header><div class="head"><div class="topline"><span class="eyebrow">SẢN PHẨM THỰC HÀNH · MÔN TRÍ TUỆ NHÂN TẠO</span><span class="health" id="health"><span class="dot"></span>Đang kiểm tra máy chủ…</span></div><div class="brand">✦ AI TEXT SMART</div><h1 class="hero">Trợ lý xử lý văn bản thông minh</h1><p class="sub">Ứng dụng trí tuệ nhân tạo để đọc hiểu, phân tích và tương tác với văn bản tiếng Việt.</p></div></header>
 <main>
-<div class="grid">
-<section class="card"><h3>① Văn bản đầu vào</h3><textarea id="source" placeholder="Dán văn bản tiếng Việt tại đây..."></textarea>
-<div class="row"><button id="sample" class="alt">Văn bản mẫu</button><button id="clear" class="alt">Xóa</button></div></section>
-<section class="card"><h3>② Kết quả AI</h3><div id="result" class="output">Kết quả sẽ xuất hiện tại đây.</div><p id="status"><small>Sẵn sàng.</small></p></section>
-</div>
-<div class="row">
-<button data-task="summarize">✦ Tóm tắt</button><button class="alt" data-task="analyze">Phân tích</button>
-<button class="alt" data-task="sentiment">Phân tích cảm xúc</button><button class="alt" data-task="grammar">Kiểm tra & cải thiện</button>
-<button id="run">Thực hiện bằng AI</button>
-</div>
-<section class="card"><h3>③ Hỏi đáp với văn bản</h3><div class="row"><input id="question" placeholder="Ví dụ: Nội dung chính là gì?"><button id="ask">Gửi câu hỏi</button></div><div id="answer" class="output" style="min-height:75px;margin-top:12px">Câu trả lời sẽ hiển thị tại đây.</div></section>
-<p><small>Lưu ý: Website gửi văn bản đến Gemini để xử lý. Không nhập thông tin cá nhân hoặc tài liệu nhạy cảm. Nội dung AI có thể chưa chính xác; hãy kiểm tra lại trước khi sử dụng.</small></p>
+  <h2 class="section-title">Không gian làm việc NLP</h2><p class="section-sub">Nhập văn bản, chọn tác vụ và xem AI trả kết quả.</p>
+  <div class="grid">
+    <section class="panel"><h3>① Văn bản đầu vào</h3><textarea id="source" class="area" placeholder="Dán văn bản tiếng Việt tại đây…"></textarea><div class="meta"><span class="pill" id="words">0 từ</span><span class="pill" id="chars">0 ký tự</span><span class="pill">Tối đa 30.000 ký tự</span></div><div class="toolbar"><button class="btn soft" id="sample">Văn bản mẫu</button><button class="btn soft" id="clear">Xóa nội dung</button></div></section>
+    <section class="panel"><h3>② Kết quả từ AI</h3><div class="result" id="result"><span class="placeholder">Kết quả sẽ hiển thị ở đây sau khi bạn chọn một chức năng.</span></div><p class="status" id="status" aria-live="polite">Sẵn sàng xử lý văn bản.</p><div class="toolbar"><button class="btn soft" id="copy" disabled>Sao chép kết quả</button><button class="btn soft" id="test">Kiểm tra kết nối AI</button></div></section>
+  </div>
+  <div class="action-row" id="actions"><button class="btn active" data-task="summarize">✦ Tóm tắt</button><button class="btn" data-task="analyze">⌕ Phân tích</button><button class="btn" data-task="sentiment">♡ Cảm xúc</button><button class="btn" data-task="grammar">✓ Kiểm tra & cải thiện</button></div>
+  <button class="btn primary" id="run">Thực hiện bằng AI</button>
+  <section class="panel" style="margin-top:19px"><h3>③ Hỏi đáp với văn bản</h3><div class="question-row"><input id="question" placeholder="Ví dụ: Nội dung chính của đoạn văn là gì?"><button class="btn primary" id="ask">Gửi câu hỏi</button></div><div class="result answer" id="answer"><span class="placeholder">Câu trả lời sẽ hiển thị tại đây.</span></div></section>
+  <p class="foot">Lưu ý: Văn bản được gửi đến dịch vụ Gemini để xử lý. Không nhập mật khẩu, thông tin cá nhân hoặc tài liệu nhạy cảm. Kết quả AI có thể chưa chính xác; hãy kiểm tra lại trước khi sử dụng.</p>
 </main>
 <script>
-let task='summarize';const $=id=>document.getElementById(id);
-const sample='Trí tuệ nhân tạo (AI) đang ngày càng được ứng dụng rộng rãi trong đời sống. Một lĩnh vực quan trọng của AI là xử lý ngôn ngữ tự nhiên (NLP), giúp máy tính hiểu, phân tích và tạo ra ngôn ngữ của con người. NLP được sử dụng trong dịch thuật, chatbot, nhận diện giọng nói và tóm tắt văn bản. Trong giáo dục, công nghệ này hỗ trợ học sinh tìm kiếm thông tin và cải thiện kỹ năng viết. Tuy nhiên, người dùng cần kiểm tra thông tin do AI cung cấp vì hệ thống đôi khi có thể tạo ra câu trả lời chưa chính xác.';
-document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{task=b.dataset.task;$('status').textContent='Đã chọn chức năng: '+b.textContent});
-$('sample').onclick=()=>$('source').value=sample;
-$('clear').onclick=()=>{$('source').value='';$('question').value='';$('result').textContent='Kết quả sẽ xuất hiện tại đây.';$('answer').textContent='Câu trả lời sẽ hiển thị tại đây.'};
-async function askAI(action,q=''){let text=$('source').value.trim();if(!text){$('status').textContent='Hãy nhập văn bản trước.';return null}
-$('status').textContent='AI đang xử lý...';$('run').disabled=true;$('ask').disabled=true;
-try{let r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,text,question:q})});let d=await r.json();if(!r.ok)throw Error(d.error||'Có lỗi xảy ra');$('status').textContent='Hoàn tất.';return d.text}
-catch(e){$('status').textContent='Lỗi: '+e.message;return null}finally{$('run').disabled=false;$('ask').disabled=false}}
-$('run').onclick=async()=>{let x=await askAI(task);if(x)$('result').textContent=x};
-$('ask').onclick=async()=>{let q=$('question').value.trim();if(!q)return $('answer').textContent='Hãy nhập câu hỏi.';let x=await askAI('question',q);if(x)$('answer').textContent=x};
-</script></body></html>
+const $=id=>document.getElementById(id);let task='summarize';let busy=false;
+const sample='Thành phố Hồ Chí Minh là một thành phố vô cùng xinh đẹp và nhộn nhịp. Những tòa nhà cao tầng mọc san sát nhau, những con đường rộng lớn luôn tấp nập xe cộ qua lại. Hai bên đường là hàng cây xanh mát, những công viên rực rỡ sắc hoa. Khi màn đêm buông xuống, thành phố trở nên lung linh với hàng ngàn ánh đèn đủ màu sắc. Phong cảnh nơi đây vừa hiện đại, vừa sôi động, khiến ai đến cũng cảm thấy yêu mến.';
+function count(){const s=$('source').value;const words=s.trim()?s.trim().split(/\s+/u).length:0;$('words').textContent=words+' từ';$('chars').textContent=s.length.toLocaleString('vi-VN')+' ký tự'}
+function status(message,type=''){const el=$('status');el.textContent=message;el.className='status '+type}
+function setBusy(v){busy=v;$('run').disabled=v;$('ask').disabled=v;$('test').disabled=v;$('run').textContent=v?'AI đang xử lý…':'Thực hiện bằng AI'}
+function showError(message){$('result').textContent=message;$('copy').disabled=true}
+$('source').addEventListener('input',count);
+$('sample').onclick=()=>{$('source').value=sample;count();status('Đã chèn văn bản mẫu.')};
+$('clear').onclick=()=>{$('source').value='';$('question').value='';$('result').innerHTML='<span class="placeholder">Kết quả sẽ hiển thị ở đây.</span>';$('answer').innerHTML='<span class="placeholder">Câu trả lời sẽ hiển thị tại đây.</span>';$('copy').disabled=true;count();status('Đã xóa nội dung.')};
+document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{task=b.dataset.task;document.querySelectorAll('[data-task]').forEach(x=>x.classList.toggle('active',x===b));status('Đã chọn chức năng: '+b.textContent.trim())});
+async function request(url,body){const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||`Máy chủ trả về lỗi HTTP ${response.status}`);return data}
+async function process(action,question=''){const text=$('source').value.trim();if(!text){status('Bạn hãy nhập văn bản trước.','bad');$('source').focus();return}if(text.length>30000){status('Văn bản vượt quá giới hạn 30.000 ký tự.','bad');return}setBusy(true);status('Đang gửi yêu cầu đến Gemini…');try{const data=await request('/api/ai',{action,text,question});if(action==='question')$('answer').textContent=data.text;else{$('result').textContent=data.text;$('copy').disabled=false}status('Hoàn tất · Model: '+(data.model||'Gemini'),'good')}catch(e){status(e.message,'bad');if(action==='question')$('answer').textContent=e.message;else showError(e.message)}finally{setBusy(false)}}
+$('run').onclick=()=>process(task);
+$('ask').onclick=()=>{const q=$('question').value.trim();if(!q){$('answer').textContent='Hãy nhập câu hỏi của bạn.';return}process('question',q)};
+$('question').addEventListener('keydown',e=>{if(e.key==='Enter')$('ask').click()});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').textContent);status('Đã sao chép kết quả.','good')}catch{status('Trình duyệt không cho phép sao chép tự động. Hãy chọn và sao chép nội dung.','bad')}};
+$('test').onclick=async()=>{setBusy(true);status('Đang kiểm tra kết nối thực tế với Gemini…');try{const d=await request('/api/test-ai',{});status('Kết nối Gemini thành công · '+d.model,'good');$('result').textContent=d.text;$('copy').disabled=false}catch(e){status(e.message,'bad')}finally{setBusy(false)}};
+(async()=>{try{const r=await fetch('/api/health');const d=await r.json();$('health').innerHTML=d.aiConfigured?'<span class="dot"></span>Máy chủ sẵn sàng':'<span style="color:#ffd0d0">● Chưa cấu hình API key</span>';if(!d.aiConfigured)status('Máy chủ chưa được cấu hình GEMINI_API_KEY.');}catch{$('health').textContent='Không kết nối được máy chủ'}})();count();
+</script>
+</body></html>
