@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Text Smart</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fd;color:#172033;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b59,#2563eb);color:white;padding:28px 20px}
+main,.wrap{max-width:1050px;margin:auto}.wrap{padding:0 18px}main{padding:24px 18px}
+h1{margin:20px 0 8px}header p{color:#dbeafe;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:white;border:1px solid #dce5f2;border-radius:16px;padding:18px;margin-bottom:16px}
+textarea{width:100%;min-height:240px;border:1px solid #dce5f2;border-radius:10px;padding:12px;font:inherit;line-height:1.5}
+button{border:0;border-radius:9px;background:#2563eb;color:white;padding:11px 14px;font-weight:bold;cursor:pointer;margin:6px 5px 0 0}
+button.alt{background:#eaf1ff;color:#1d4ed8}.output{white-space:pre-wrap;line-height:1.6;background:#f9fbff;border:1px dashed #c7d5e8;border-radius:10px;padding:14px;min-height:240px}
+input{padding:11px;border:1px solid #dce5f2;border-radius:9px;min-width:60%;font:inherit}
+small{color:#64748b;line-height:1.5}.row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><b>✦ AI TEXT SMART</b><h1>Trợ lý xử lý văn bản thông minh</h1>
+<p>Ứng dụng trí tuệ nhân tạo để tóm tắt, phân tích và hỏi đáp trên văn bản tiếng Việt.</p></div></header>
+<main>
+<div class="grid">
+<section class="card"><h3>① Văn bản đầu vào</h3><textarea id="source" placeholder="Dán văn bản tiếng Việt tại đây..."></textarea>
+<div class="row"><button id="sample" class="alt">Văn bản mẫu</button><button id="clear" class="alt">Xóa</button></div></section>
+<section class="card"><h3>② Kết quả AI</h3><div id="result" class="output">Kết quả sẽ xuất hiện tại đây.</div><p id="status"><small>Sẵn sàng.</small></p></section>
+</div>
+<div class="row">
+<button data-task="summarize">✦ Tóm tắt</button><button class="alt" data-task="analyze">Phân tích</button>
+<button class="alt" data-task="sentiment">Phân tích cảm xúc</button><button class="alt" data-task="grammar">Kiểm tra & cải thiện</button>
+<button id="run">Thực hiện bằng AI</button>
+</div>
+<section class="card"><h3>③ Hỏi đáp với văn bản</h3><div class="row"><input id="question" placeholder="Ví dụ: Nội dung chính là gì?"><button id="ask">Gửi câu hỏi</button></div><div id="answer" class="output" style="min-height:75px;margin-top:12px">Câu trả lời sẽ hiển thị tại đây.</div></section>
+<p><small>Lưu ý: Website gửi văn bản đến Gemini để xử lý. Không nhập thông tin cá nhân hoặc tài liệu nhạy cảm. Nội dung AI có thể chưa chính xác; hãy kiểm tra lại trước khi sử dụng.</small></p>
+</main>
+<script>
+let task='summarize';const $=id=>document.getElementById(id);
+const sample='Trí tuệ nhân tạo (AI) đang ngày càng được ứng dụng rộng rãi trong đời sống. Một lĩnh vực quan trọng của AI là xử lý ngôn ngữ tự nhiên (NLP), giúp máy tính hiểu, phân tích và tạo ra ngôn ngữ của con người. NLP được sử dụng trong dịch thuật, chatbot, nhận diện giọng nói và tóm tắt văn bản. Trong giáo dục, công nghệ này hỗ trợ học sinh tìm kiếm thông tin và cải thiện kỹ năng viết. Tuy nhiên, người dùng cần kiểm tra thông tin do AI cung cấp vì hệ thống đôi khi có thể tạo ra câu trả lời chưa chính xác.';
+document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{task=b.dataset.task;$('status').textContent='Đã chọn chức năng: '+b.textContent});
+$('sample').onclick=()=>$('source').value=sample;
+$('clear').onclick=()=>{$('source').value='';$('question').value='';$('result').textContent='Kết quả sẽ xuất hiện tại đây.';$('answer').textContent='Câu trả lời sẽ hiển thị tại đây.'};
+async function askAI(action,q=''){let text=$('source').value.trim();if(!text){$('status').textContent='Hãy nhập văn bản trước.';return null}
+$('status').textContent='AI đang xử lý...';$('run').disabled=true;$('ask').disabled=true;
+try{let r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,text,question:q})});let d=await r.json();if(!r.ok)throw Error(d.error||'Có lỗi xảy ra');$('status').textContent='Hoàn tất.';return d.text}
+catch(e){$('status').textContent='Lỗi: '+e.message;return null}finally{$('run').disabled=false;$('ask').disabled=false}}
+$('run').onclick=async()=>{let x=await askAI(task);if(x)$('result').textContent=x};
+$('ask').onclick=async()=>{let q=$('question').value.trim();if(!q)return $('answer').textContent='Hãy nhập câu hỏi.';let x=await askAI('question',q);if(x)$('answer').textContent=x};
+</script></body></html>
